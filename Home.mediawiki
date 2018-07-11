@@ -13,3 +13,27 @@ public static void main(String[] args){
 
 결과: 3BAS, 2Ag, 1CA
 
+
+
+
+public static void main(String[] args){
+	//문자와 숫자 섞인 String에서 숫자만 제외
+	String input = "1k3nsd9K";
+	String output = extractAlphabet( input );
+	System.out.println(output);
+}
+public static String extractAlphabet( String input ) {
+	String result = "";
+	for (int inx=0; inx<input.length(); inx++) {
+		String c=input.substring(inx, inx+1);
+		if( '0' <= c.charAt(0) && c.charAt(0) <= '9') {
+			
+		}else {
+			result += c;
+		}
+	}
+	return result;
+}
+
+결과: knsdK
+		
