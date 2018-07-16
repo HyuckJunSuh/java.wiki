@@ -1,4 +1,10 @@
-Welcome to the java wiki!
+//정렬
+public static void main(String[] args){
+	char arr[] = { 'b','d','a' };
+	Arrays.sort(arr);
+	System.out.println(arr);
+}
+
 
 public static void main(String[] args){
     // List: 순서 있고 중복 가능
