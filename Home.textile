@@ -63,7 +63,46 @@ public class Test {
 		}
 
 
-
+=================
+class DataVO{
+	private String name;
+	private String ssn;
+	
+	DataVO(String name, String ssn){
+		this.name=name;
+		this.ssn=ssn;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public String getSsn() {
+		return ssn;
+	}
+	public void setSsn(String ssn) {
+		this.ssn = ssn;
+	}
+	
+}
+public class Test {
+		public static void main(String[] args){
+			List<DataVO> data = new ArrayList<DataVO>();
+			data.add( new DataVO("ATwentyOne","801010-2038921"));
+			data.add( new DataVO("FYoungBoy", "120529-3012312"));
+			data.add( new DataVO("CTwentyOne","782010-1029271"));
+			data.add( new DataVO("BTwentyOne","821201-1012312"));
+			Collections.sort(data, new Comparator<DataVO>() {
+				public int compare(DataVO arg0, DataVO arg1) {
+					return arg0.getSsn().substring(7,13).compareTo( arg1.getSsn().substring(7,13));
+				}
+			});
+			for(int inx=0;inx<data.size();inx++){
+				System.out.println(data.get(inx).getName() +" "+ data.get(inx).getSsn());
+			}
+		}
+===============================================
 
 
 public static void main(String[] args){
