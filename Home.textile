@@ -22,6 +22,50 @@ public static void main(String[] args){
 
 
 
+VO로 정렬
+class DataVO{
+	private String name;
+	private int age;
+	
+	DataVO(String name, int age){
+		this.name=name;
+		this.age=age;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public int getAge() {
+		return age;
+	}
+	public void setAge(int age) {
+		this.age = age;
+	}
+	
+}
+public class Test {
+		public static void main(String[] args){
+			List<DataVO> data = new ArrayList<DataVO>();
+			data.add( new DataVO("ATwentyOne",21));
+			data.add( new DataVO("CNineTeen",19));
+			data.add( new DataVO("BTwenty",20));
+			Collections.sort(data, new Comparator<DataVO>() {
+				public int compare(DataVO arg0, DataVO arg1) {
+					//return Integer.compare(arg0.getAge(), arg1.getAge());
+					return arg0.getName().compareTo(arg1.getName());
+				}
+			});
+			for(int inx=0;inx<data.size();inx++){
+				System.out.println(data.get(inx).getName() +" "+ data.get(inx).getAge());
+			}
+		}
+
+
+
+
+
 public static void main(String[] args){
 	//문자와 숫자 섞인 String에서 숫자만 제외
 	String input = "1k3nsd9K";
